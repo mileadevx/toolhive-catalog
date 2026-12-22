@@ -21,7 +21,7 @@ concurrency:
 jobs:
   sync-skills:
     name: Sync Dockyard Skills
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       pull-requests: write
