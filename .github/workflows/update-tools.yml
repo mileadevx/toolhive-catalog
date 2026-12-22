@@ -19,7 +19,7 @@ jobs:
   # Security check for fork PRs - prevents untrusted code execution with write permissions
   security-check:
     name: Security Check for Fork PRs
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.event_name == 'pull_request'
     outputs:
       is-fork: ${{ steps.check-fork.outputs.is-fork }}
@@ -92,7 +92,7 @@ jobs:
 
   detect-changes:
     name: Detect Changed Servers
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [security-check]
     # Skip on the bot's own synchronize pushes: commit-all-changes pushes with
     # an app token, which (unlike GITHUB_TOKEN) re-triggers pull_request events.
@@ -202,7 +202,7 @@ jobs:
     name: Update Tools for ${{ matrix.server }}
     needs: detect-changes
     if: needs.detect-changes.outputs.has-changes == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix: ${{ fromJson(needs.detect-changes.outputs.matrix) }}
       fail-fast: false
@@ -355,7 +355,7 @@ jobs:
     name: Commit All Tool Updates
     needs: [detect-changes, update-tools]
     if: always() && needs.detect-changes.outputs.has-changes == 'true' && github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Generate app token
         id: app-token
@@ -467,7 +467,7 @@ jobs:
     name: Post Summary Comment
     needs: [detect-changes, update-tools]
     if: always() && needs.detect-changes.outputs.has-changes == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Download all commit info artifacts
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
@@ -538,7 +538,7 @@ jobs:
     name: Validate Updated Servers
     needs: update-tools
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6

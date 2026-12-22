@@ -18,7 +18,7 @@ permissions: {}
 jobs:
   lint:
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -39,7 +39,7 @@ jobs:
 
   validate-and-test:
     name: Validate and Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -74,7 +74,7 @@ jobs:
 
   update-catalog-data:
     name: Update Catalog Data Files
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       pull-requests: write
@@ -190,7 +190,7 @@ jobs:
 
   build-pr:
     name: Build Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       pull-requests: write
